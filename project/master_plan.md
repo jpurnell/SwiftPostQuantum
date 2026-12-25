@@ -1,0 +1,33 @@
+# SwiftPostQuantum — Master Plan
+
+**Last Updated:** 2026-12-24 (created; step 1, Keccak, done)
+
+## Vision
+
+ML-KEM and ML-DSA in pure Swift for portfolio code that must run below macOS 26: Teletran 2 stays
+on macOS 15. A stopgap with a planned end, when apple/swift-crypto ships the same types for earlier
+Apple platforms (apple/swift-crypto#512).
+
+## Decisions
+
+- **Pure Swift, not vendored BoringSSL** (owner, 2026-12-24). The fork's BoringSSL types worked,
+  renamed to link beside apple/swift-crypto, but brought ~1,800 lines of upstream Swift and 59
+  vendored C warnings under the gate. A Swift implementation has neither, and no symbol prefix to
+  keep in step.
+- **ML-DSA stays in scope** (owner, 2026-12-24): it is the macOS 15 path to post-quantum signatures.
+- **Side channels:** secret-dependent branches, divisions and memory indices are not allowed in
+  decapsulation or signing; reduction by masks and Barrett/Montgomery arithmetic. Swift gives no
+  constant-time guarantee, so this is reviewed by hand at each step.
+
+## Current Status
+
+- [x] Step 1: `PQKeccak` (SHA3-256/512, SHAKE128/256), 11 tests, three oracles
+- [ ] Step 2: ML-KEM-768/1024 (FIPS 203), KAT + Wycheproof + CryptoKit differential
+- [ ] Step 3: ML-DSA-65/87 (FIPS 204), KAT + Wycheproof + CryptoKit differential
+- [ ] First consumer: VaultMCP restricted tier, hybrid passkey wrap (X25519 + ML-KEM-768)
+
+## Reference
+
+The BoringSSL-backed build assembled on 2026-12-24 (fork tag 5.2.100, renamed) passed its 23 KAT,
+Wycheproof and coexistence tests; it is kept outside the repository as a further reference while
+steps 2 and 3 are built. Its vector files (BoringSSL KAT, Wycheproof) come into the tests here.
