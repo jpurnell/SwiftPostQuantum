@@ -43,3 +43,7 @@ swift test
 python3 -I scripts/generate-keccak-vectors.py   # regenerates Tests/PQKeccakTests/Vectors/keccak.json
 python3 -I scripts/generate-mldsa-vectors.py /opt/homebrew/bin/openssl   # mldsa_openssl.json (OpenSSL 4.1+)
 ```
+
+## License
+
+MIT; see [LICENSE](LICENSE). Test vectors from other projects keep their own licenses, listed in [NOTICE.md](NOTICE.md).
