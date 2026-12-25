@@ -18,18 +18,23 @@ struct KeccakSponge: Sendable {
         state[offset >> 3] ^= UInt64(byte) &<< UInt64((offset & 7) << 3)
     }
 
-    private func byte(at offset: Int) -> UInt8 {
-        UInt8(truncatingIfNeeded: state[offset >> 3] &>> UInt64((offset & 7) << 3))
-    }
-
     mutating func absorb(_ data: some Sequence<UInt8>) {
+        var lane: UInt64 = 0
         for byte in data {
-            xorByte(byte, at: position)
+            // Gather a whole lane before touching the state; flush it at each lane boundary.
+            lane |= UInt64(byte) &<< UInt64((position & 7) << 3)
             position += 1
-            if position == rate {
-                KeccakP1600.permute(&state)
-                position = 0
+            if position & 7 == 0 {
+                state[(position - 1) >> 3] ^= lane
+                lane = 0
+                if position == rate {
+                    KeccakP1600.permute(&state)
+                    position = 0
+                }
             }
+        }
+        if position & 7 != 0 {
+            state[position >> 3] ^= lane
         }
     }
 
@@ -50,8 +55,13 @@ struct KeccakSponge: Sendable {
                 KeccakP1600.permute(&state)
                 position = 0
             }
-            output.append(byte(at: position))
-            position += 1
+            // Copy the rest of the current lane, or as much of it as is wanted.
+            let lane = state[position >> 3] &>> UInt64((position & 7) << 3)
+            let available = min(8 - (position & 7), count - output.count)
+            for offset in 0..<available {
+                output.append(UInt8(truncatingIfNeeded: lane &>> UInt64(offset << 3)))
+            }
+            position += available
         }
         return output
     }

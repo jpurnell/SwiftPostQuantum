@@ -1,6 +1,6 @@
 # SwiftPostQuantum — Master Plan
 
-**Last Updated:** 2026-12-25 (steps 1 and 2, Keccak and ML-KEM, done)
+**Last Updated:** 2026-12-25 (steps 1-3 done: Keccak, ML-KEM, ML-DSA)
 
 ## Vision
 
@@ -23,8 +23,17 @@ Apple platforms (apple/swift-crypto#512).
 
 - [x] Step 1: `PQKeccak` (SHA3-256/512, SHAKE128/256), 11 tests, three oracles
 - [x] Step 2: ML-KEM-768/1024 (FIPS 203), 20 tests: KAT, Wycheproof, CryptoKit both ways
-- [ ] Step 3: ML-DSA-65/87 (FIPS 204), KAT + Wycheproof + CryptoKit differential
+- [x] Step 3: ML-DSA-65/87 (FIPS 204), 24 tests: KAT, OpenSSL exact signatures, Wycheproof, CryptoKit both ways
 - [ ] First consumer: VaultMCP restricted tier, hybrid passkey wrap (X25519 + ML-KEM-768)
+
+## Open
+
+- An outside review of the side-channel properties before any use that signs or decapsulates
+  on a machine others share. VaultMCP's restricted tier decapsulates on the owner's own host,
+  inside a hybrid with X25519.
+- Linux run (Starscream): the vector and arithmetic tests; CryptoKit's comparisons become
+  swift-crypto's there.
+- 1.0 when a consumer has used it.
 
 ## Reference
 
