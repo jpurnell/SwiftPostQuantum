@@ -32,8 +32,15 @@ Apple platforms (apple/swift-crypto#512).
   on a machine others share. VaultMCP's restricted tier decapsulates on the owner's own host,
   inside a hybrid with X25519.
 - Linux run (Starscream): the vector and arithmetic tests; CryptoKit's comparisons become
-  swift-crypto's there.
+  swift-crypto's there. Starscream was offline on 2026-12-25.
+- A remote (GitHub) for the repository, which the first consumer needs: the owner's call.
 - 1.0 when a consumer has used it.
+
+## Performance
+
+Release build on the development Mac, 2026-12-25: ML-KEM-768 about 0.15 ms per key generation,
+encapsulation or decapsulation; ML-DSA-65 0.43 ms key generation, 0.68 ms signing and 0.48 ms
+verification of 1 KB.
 
 ## Reference
 
