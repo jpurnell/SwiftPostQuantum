@@ -1,6 +1,6 @@
 # SwiftPostQuantum — Master Plan
 
-**Last Updated:** 2026-12-25 (step 4 done: X-Wing and HPKE with it, for VaultMCP slice 6d)
+**Last Updated:** 2026-12-25 (0.1.0 tagged: steps 1-4; CHANGELOG, README and this plan reconciled)
 
 ## Vision
 
@@ -37,7 +37,7 @@ Apple platforms (apple/swift-crypto#512).
   swift-crypto's there. Starscream was offline on 2026-12-25.
 - ~~A remote (GitHub) for the repository, which the first consumer needs: the owner's call.~~
   Public at github.com/jpurnell/SwiftPostQuantum, MIT (owner, 2026-12-25).
-- A tag (0.1.0) for VaultMCP to depend on: the owner's call.
+- ~~A tag (0.1.0) for VaultMCP to depend on: the owner's call.~~ Tagged 2026-12-25 (owner).
 - 1.0 when a consumer has used it.
 
 ## Performance

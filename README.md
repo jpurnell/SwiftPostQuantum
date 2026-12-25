@@ -26,6 +26,11 @@ without changing its format.
 ## Use
 
 ```swift
+.package(url: "https://github.com/jpurnell/SwiftPostQuantum.git", from: "0.1.0"),
+// target dependency: .product(name: "PostQuantum", package: "SwiftPostQuantum")
+```
+
+```swift
 import PostQuantum
 
 let privateKey = try _MLKEM768.PrivateKey()
