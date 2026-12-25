@@ -4,6 +4,7 @@
 
 ### Added
 - MIT license.
+- `_XWingMLKEM768X25519` (draft-connolly-cfrg-xwing-kem-10): ML-KEM-768 and X25519 combined, matching CryptoKit's `XWingMLKEM768X25519` byte for byte; and `_XWingHPKE`, RFC 9180 base mode with X-Wing, HKDF-SHA256 and AES-256-GCM, matching CryptoKit's `XWingMLKEM768X25519_SHA256_AES_GCM_256`. Tests (8): the draft's three answers, CryptoKit both ways for the KEM (including changed encapsulations) and for HPKE over several messages, and every refusal by its exact error. Eight planted bugs caught.
 - `_MLDSA65` and `_MLDSA87` (FIPS 204) in pure Swift: key generation from a 32-byte seed, hedged signing (and the deterministic variant internally), contexts up to 255 bytes, and verification, with the API proposed in apple/swift-crypto#512. Arithmetic is branch-free and division-free (64-bit Barrett, the reference implementation's Power2Round and Decompose); the signing loop is bounded at FIPS 204 Appendix C's 814 attempts.
 - Tests (24): BoringSSL's 25 key-generation answers for each set, 192 exact signatures from OpenSSL 4.1.1 (`scripts/generate-mldsa-vectors.py`; deterministic and hedged with fixed rnd; contexts of 0, 2 and 255 bytes), Wycheproof's 159 verification cases, CryptoKit agreement both ways, Power2Round and Decompose exhaustively over Z_q, UseHint against MakeHint, packing round trips, and verification refusing an out-of-bound z. Six planted bugs caught; one (verification without the z norm check) survived the published vectors and got its own test.
 

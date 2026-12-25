@@ -1,3 +1,4 @@
+import Crypto
 import Foundation
 import Testing
 
@@ -62,5 +63,18 @@ struct SplitMix64: RandomNumberGenerator {
 
     mutating func bytes(_ count: Int) -> [UInt8] {
         (0..<count).map { _ in UInt8(truncatingIfNeeded: next()) }
+    }
+}
+
+/// The `CryptoKitError` case a body threw, by name, so a test can say which refusal it expects
+/// (`CryptoKitError` is Equatable only from macOS 14.4). Anything else is named as such.
+func thrownCase(_ body: () throws -> Any) -> String {
+    do {
+        _ = try body()
+        return "no error"
+    } catch let error as CryptoKitError {
+        return "\(error)"
+    } catch {
+        return "not a CryptoKitError: \(error)"
     }
 }

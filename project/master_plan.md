@@ -1,6 +1,6 @@
 # SwiftPostQuantum — Master Plan
 
-**Last Updated:** 2026-12-25 (steps 1-3 done: Keccak, ML-KEM, ML-DSA)
+**Last Updated:** 2026-12-25 (step 4 done: X-Wing and HPKE with it, for VaultMCP slice 6d)
 
 ## Vision
 
@@ -24,7 +24,9 @@ Apple platforms (apple/swift-crypto#512).
 - [x] Step 1: `PQKeccak` (SHA3-256/512, SHAKE128/256), 11 tests, three oracles
 - [x] Step 2: ML-KEM-768/1024 (FIPS 203), 20 tests: KAT, Wycheproof, CryptoKit both ways
 - [x] Step 3: ML-DSA-65/87 (FIPS 204), 24 tests: KAT, OpenSSL exact signatures, Wycheproof, CryptoKit both ways
-- [ ] First consumer: VaultMCP restricted tier, hybrid passkey wrap (X25519 + ML-KEM-768)
+- [x] Step 4: X-Wing (`_XWingMLKEM768X25519`) and HPKE with it (`_XWingHPKE`), 8 tests: the draft's
+  vectors, CryptoKit both ways for the KEM and for HPKE; 8 planted bugs caught
+- [ ] First consumer: VaultMCP restricted tier, hybrid passkey wrap (slice 6d, X-Wing HPKE)
 
 ## Open
 
@@ -33,7 +35,9 @@ Apple platforms (apple/swift-crypto#512).
   inside a hybrid with X25519.
 - Linux run (Starscream): the vector and arithmetic tests; CryptoKit's comparisons become
   swift-crypto's there. Starscream was offline on 2026-12-25.
-- A remote (GitHub) for the repository, which the first consumer needs: the owner's call.
+- ~~A remote (GitHub) for the repository, which the first consumer needs: the owner's call.~~
+  Public at github.com/jpurnell/SwiftPostQuantum, MIT (owner, 2026-12-25).
+- A tag (0.1.0) for VaultMCP to depend on: the owner's call.
 - 1.0 when a consumer has used it.
 
 ## Performance

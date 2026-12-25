@@ -21,6 +21,19 @@ let signature = try signingKey.signature(for: message)            // hedged
 let valid = signingKey.publicKey.isValidSignature(signature, for: message)
 ```
 
+X-Wing combines ML-KEM-768 with X25519, so a secret stays secret while either holds, and HPKE
+with it seals messages to a public key:
+
+```swift
+let recipientKey = try _XWingMLKEM768X25519.PrivateKey()
+let info = Data("example".utf8)
+var sender = try _XWingHPKE.Sender(recipientKey: recipientKey.publicKey, info: info)
+let sealed = try sender.seal(Data("hello".utf8))
+var recipient = try _XWingHPKE.Recipient(
+    privateKey: recipientKey, info: info, encapsulatedKey: sender.encapsulatedKey)
+let opened = try recipient.open(sealed)
+```
+
 The names are the ones proposed for swift-crypto's `_CryptoExtras` (apple/swift-crypto#512). If
 swift-crypto ships them, change `import PostQuantum` to `import _CryptoExtras`.
 
@@ -53,6 +66,10 @@ released. Keep private keys no longer than needed.
   Wycheproof's 159 verification cases; CryptoKit verifying ours and ours verifying CryptoKit's;
   Power2Round and Decompose for every element of Z_q against the definitions; and verification
   refusing a signature that is genuine but for an out-of-bound z.
+- X-Wing: the three answers of draft-connolly-cfrg-xwing-kem-10 Appendix C (keys, encapsulation,
+  shared secret); CryptoKit's `XWingMLKEM768X25519` on 20 seeded seeds, both ways and on changed
+  encapsulations; and HPKE sealed here opened by CryptoKit's X-Wing suite and the other way, over
+  several messages in sequence, with every wrong info, additional data, key or order refused.
 - Every Compress and Decompress input against exact rounding, NTT multiplication against
   schoolbook multiplication in Z_q[X]/(X^256 + 1), and Barrett reduction against `%`.
 
@@ -69,3 +86,9 @@ an underscore out of the generated pages, so they are listed here by hand.
 `init(seedRepresentation:publicKey:)`, `seedRepresentation`, `publicKey`, `signature(for:)`,
 `signature(for:context:)`) and a `PublicKey` (`rawRepresentation`, `isValidSignature(_:for:)`,
 `isValidSignature(_:for:context:)`).
+
+`_XWingMLKEM768X25519` (1216-byte public keys, 1120-byte encapsulations, 32-byte seeds), with the
+same `PublicKey` and `PrivateKey` members as `_MLKEM768`. `_XWingHPKE.Sender`
+(`init(recipientKey:info:)`, `encapsulatedKey`, `seal(_:)`, `seal(_:authenticating:)`) and
+`_XWingHPKE.Recipient` (`init(privateKey:info:encapsulatedKey:)`, `open(_:)`,
+`open(_:authenticating:)`): RFC 9180 base mode with X-Wing, HKDF-SHA256 and AES-256-GCM.

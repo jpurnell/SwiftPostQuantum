@@ -11,11 +11,17 @@ BoringSSL, so it sits beside apple/swift-crypto, or anything else, without a cla
 | `PQKeccak` | SHA3-256, SHA3-512, SHAKE128, SHAKE256 (FIPS 202) | done |
 | `PostQuantum` | `_MLKEM768`, `_MLKEM1024` (FIPS 203) | done |
 | `PostQuantum` | `_MLDSA65`, `_MLDSA87` (FIPS 204) | done |
+| `PostQuantum` | `_XWingMLKEM768X25519` (X-Wing hybrid KEM) and `_XWingHPKE` (RFC 9180 with it) | done |
 
 The ML-KEM and ML-DSA types are named `_MLKEM768`, `_MLKEM1024`, `_MLDSA65` and `_MLDSA87`, the
 names proposed for swift-crypto's `_CryptoExtras` in
 [apple/swift-crypto#512](https://github.com/apple/swift-crypto/issues/512). If that lands, a
 consumer swaps `import` lines and drops this package.
+
+`_XWingMLKEM768X25519` matches CryptoKit's `XWingMLKEM768X25519`, and `_XWingHPKE` matches
+CryptoKit's HPKE with `XWingMLKEM768X25519_SHA256_AES_GCM_256`, byte for byte, so data sealed
+here opens there (and the other way): a consumer moves to CryptoKit on macOS 26 and later
+without changing its format.
 
 ## Use
 
