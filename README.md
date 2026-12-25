@@ -9,13 +9,26 @@ BoringSSL, so it sits beside apple/swift-crypto, or anything else, without a cla
 | Module | What | State |
 |---|---|---|
 | `PQKeccak` | SHA3-256, SHA3-512, SHAKE128, SHAKE256 (FIPS 202) | done |
-| ML-KEM | ML-KEM-768, ML-KEM-1024 (FIPS 203) | next |
-| ML-DSA | ML-DSA-65, ML-DSA-87 (FIPS 204) | after ML-KEM |
+| `PostQuantum` | `_MLKEM768`, `_MLKEM1024` (FIPS 203) | done |
+| `PostQuantum` | `_MLDSA65`, `_MLDSA87` (FIPS 204) | next |
 
 The ML-KEM and ML-DSA types will be named `_MLKEM768`, `_MLKEM1024`, `_MLDSA65` and `_MLDSA87`, the
 names proposed for swift-crypto's `_CryptoExtras` in
 [apple/swift-crypto#512](https://github.com/apple/swift-crypto/issues/512). If that lands, a
 consumer swaps `import` lines and drops this package.
+
+## Use
+
+```swift
+import PostQuantum
+
+let privateKey = try _MLKEM768.PrivateKey()
+let result = try privateKey.publicKey.encapsulate()
+let secret = try privateKey.decapsulate(result.encapsulated)   // == result.sharedSecret
+```
+
+The package depends on apple/swift-crypto for the KEM protocols, `SymmetricKey` and `CryptoKitError`
+only, so these types fit wherever swift-crypto's do.
 
 ## Verification
 

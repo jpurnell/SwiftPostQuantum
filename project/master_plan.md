@@ -1,6 +1,6 @@
 # SwiftPostQuantum — Master Plan
 
-**Last Updated:** 2026-12-24 (created; step 1, Keccak, done)
+**Last Updated:** 2026-12-25 (steps 1 and 2, Keccak and ML-KEM, done)
 
 ## Vision
 
@@ -22,7 +22,7 @@ Apple platforms (apple/swift-crypto#512).
 ## Current Status
 
 - [x] Step 1: `PQKeccak` (SHA3-256/512, SHAKE128/256), 11 tests, three oracles
-- [ ] Step 2: ML-KEM-768/1024 (FIPS 203), KAT + Wycheproof + CryptoKit differential
+- [x] Step 2: ML-KEM-768/1024 (FIPS 203), 20 tests: KAT, Wycheproof, CryptoKit both ways
 - [ ] Step 3: ML-DSA-65/87 (FIPS 204), KAT + Wycheproof + CryptoKit differential
 - [ ] First consumer: VaultMCP restricted tier, hybrid passkey wrap (X25519 + ML-KEM-768)
 
