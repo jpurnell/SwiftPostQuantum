@@ -1,6 +1,6 @@
 # SwiftPostQuantum — Master Plan
 
-**Last Updated:** 2026-12-25 (0.1.0 tagged: steps 1-4; CHANGELOG, README and this plan reconciled)
+**Last Updated:** 2026-12-27 (Linux run recorded: 62 tests pass on Starscream). Earlier, 2026-12-25 (0.1.0 tagged: steps 1-4; CHANGELOG, README and this plan reconciled)
 
 ## Vision
 
@@ -33,8 +33,11 @@ Apple platforms (apple/swift-crypto#512).
 - An outside review of the side-channel properties before any use that signs or decapsulates
   on a machine others share. VaultMCP's restricted tier decapsulates on the owner's own host,
   inside a hybrid with X25519.
-- Linux run (Starscream): the vector and arithmetic tests; CryptoKit's comparisons become
-  swift-crypto's there. Starscream was offline on 2026-12-25.
+- ~~Linux run (Starscream): the vector and arithmetic tests; CryptoKit's comparisons become
+  swift-crypto's there. Starscream was offline on 2026-12-25.~~ Done 2026-12-27: tag 0.1.0 on
+  Starscream (x86_64, Swift 6.4.3), 62 tests in 11 suites pass. The 63rd,
+  `sha3AgreesWithCryptoKit`, is compiled only where CryptoKit is (`#if canImport(CryptoKit)`), so
+  Keccak runs 10 tests there; its three other oracles run.
 - ~~A remote (GitHub) for the repository, which the first consumer needs: the owner's call.~~
   Public at github.com/jpurnell/SwiftPostQuantum, MIT (owner, 2026-12-25).
 - ~~A tag (0.1.0) for VaultMCP to depend on: the owner's call.~~ Tagged 2026-12-25 (owner).
